@@ -1,24 +1,35 @@
-import Image from "next/image";
-
-const dummy = Array.from({ length: 6 }).map((_, i) => ({
-  id: i + 1,
-  title: `Notícia ${i + 1} — Resultado e análise da prova`,
-  excerpt: "Resumo rápido da notícia com as informações mais importantes.",
-}));
+const news = [
+  {
+    title: "Nova rota melhora a segurança de corredores",
+    category: "Cidades",
+    excerpt: "A avenida central ganha mais iluminação, sinalização e postos de hidratação para as provas de fim de semana.",
+  },
+  {
+    title: "Atleta brasileiro sobe ao pódio em prova internacional",
+    category: "Atletas",
+    excerpt: "A performance da equipe nacional chamou atenção do circuito e elevou a expectativa para a próxima etapa.",
+  },
+  {
+    title: "Treino de resistência: como evoluir sem se desgastar",
+    category: "Treino",
+    excerpt: "Confira um plano prático para aumentar a resistência com foco em recuperação e evolução contínua.",
+  },
+  {
+    title: "O que comer antes de uma prova longa",
+    category: "Nutrição",
+    excerpt: "Alimentos e estratégias para garantir energia, performance e menos desgaste no dia da corrida.",
+  },
+];
 
 export default function NewsGrid() {
   return (
-    <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {dummy.map((item) => (
-        <article key={item.id} className="bg-white rounded-lg shadow hover:shadow-md overflow-hidden">
-          <div className="h-40 relative">
-            <Image src="/next.svg" alt={item.title} fill className="object-cover" />
-          </div>
-          <div className="p-4">
-            <h4 className="font-semibold text-slate-900">{item.title}</h4>
-            <p className="text-sm text-slate-600 mt-2">{item.excerpt}</p>
-            <div className="mt-3 text-sm accent-orange font-medium">Leia mais →</div>
-          </div>
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {news.map((item, index) => (
+        <article key={index} className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-orange-500">{item.category}</p>
+          <h4 className="mt-3 text-lg font-semibold leading-snug text-slate-900">{item.title}</h4>
+          <p className="mt-3 text-sm leading-6 text-slate-600">{item.excerpt}</p>
+          <span className="mt-5 inline-flex text-sm font-semibold text-slate-700">Leia mais →</span>
         </article>
       ))}
     </div>
